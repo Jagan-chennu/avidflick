@@ -8,9 +8,9 @@
   "email": "avidflick@gmail.com",
   "giscus": {
     "category": "Announcements",
-    "category_id": "",
-    "repo": "",
-    "repo_id": ""
+    "category_id": "DIC_kwDOWepGu84D0LS_",
+    "repo": "Jagan-chennu/avidflick",
+    "repo_id": "R_kgDOWepGuw"
   },
   "github_repo": "Jagan-chennu/avidflick",
   "socials": {
@@ -20,7 +20,7 @@
     "threads": "https://www.threads.net/@avidflick_tech",
     "youtube": "https://www.youtube.com/@avidflick_tech"
   },
-  "tagline": "Linux, DevOps, and tech—explained simply.",
+  "tagline": "Linux, DevOps, and tech\u2014explained simply.",
   "title": "AVIDFLICK",
   "topics": [
     "Understanding DevOps",
@@ -38,12 +38,12 @@
   ],
   "roadmap": [
     {
-      "stage": "Stage 1 — Foundations",
+      "stage": "Stage 1 \u2014 Foundations",
       "topics": [
         {
           "name": "Linux",
           "learn": "The operating system everything runs on: files, users, permissions, processes, networking and troubleshooting.",
-          "why": "Every DevOps tool runs on Linux — this is where the journey starts."
+          "why": "Every DevOps tool runs on Linux \u2014 this is where the journey starts."
         },
         {
           "name": "Bash Scripting",
@@ -53,17 +53,17 @@
         {
           "name": "Git & GitHub",
           "learn": "Version control, branches, pull requests and collaboration workflows.",
-          "why": "Everything after this — Ansible, Terraform, Helm, CI/CD — lives in Git."
+          "why": "Everything after this \u2014 Ansible, Terraform, Helm, CI/CD \u2014 lives in Git."
         }
       ]
     },
     {
-      "stage": "Stage 2 — Cloud & Automation",
+      "stage": "Stage 2 \u2014 Cloud & Automation",
       "topics": [
         {
           "name": "AWS",
           "learn": "Cloud fundamentals: compute, storage, networking and identity on Amazon Web Services.",
-          "why": "DevOps work lives in the cloud — AWS is where the infrastructure runs."
+          "why": "DevOps work lives in the cloud \u2014 AWS is where the infrastructure runs."
         },
         {
           "name": "Ansible",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "stage": "Stage 3 — Infrastructure as Code",
+      "stage": "Stage 3 \u2014 Infrastructure as Code",
       "topics": [
         {
           "name": "Terraform",
@@ -88,12 +88,12 @@
       ]
     },
     {
-      "stage": "Stage 4 — Containers & Orchestration",
+      "stage": "Stage 4 \u2014 Containers & Orchestration",
       "topics": [
         {
           "name": "Docker",
           "learn": "Build images, run containers and package applications with Dockerfiles.",
-          "why": "Kubernetes orchestrates containers — Docker is how you create them."
+          "why": "Kubernetes orchestrates containers \u2014 Docker is how you create them."
         },
         {
           "name": "Kubernetes",
@@ -108,12 +108,12 @@
       ]
     },
     {
-      "stage": "Stage 5 — Delivery & Reliability",
+      "stage": "Stage 5 \u2014 Delivery & Reliability",
       "topics": [
         {
           "name": "CI/CD & Monitoring",
           "learn": "Automated pipelines, deployments, observability and reliability in production.",
-          "why": "The complete practice — shipping software safely and continuously."
+          "why": "The complete practice \u2014 shipping software safely and continuously."
         }
       ]
     }
