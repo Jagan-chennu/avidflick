@@ -1,0 +1,121 @@
+{
+  "announcement": "New Linux, DevOps & tech posts every weekend.",
+  "author": "Venkata Jagan Chennu",
+  "author_bio": "DevOps & AWS Engineer sharing practical Linux, cloud, and tech guides every weekend.",
+  "base_url": "https://avidflick.in",
+  "cloudflare_analytics_token": "",
+  "description": "Practical Linux, DevOps and tech guides by Venkata Jagan Chennu, published every weekend.",
+  "email": "avidflick@gmail.com",
+  "giscus": {
+    "category": "Announcements",
+    "category_id": "",
+    "repo": "",
+    "repo_id": ""
+  },
+  "github_repo": "Jagan-chennu/avidflick",
+  "socials": {
+    "facebook": "https://www.facebook.com/avidflicktech",
+    "github": "https://github.com/Jagan-chennu",
+    "instagram": "https://www.instagram.com/avidflick_tech/",
+    "threads": "https://www.threads.net/@avidflick_tech",
+    "youtube": "https://www.youtube.com/@avidflick_tech"
+  },
+  "tagline": "Linux, DevOps, and tech—explained simply.",
+  "title": "AVIDFLICK",
+  "topics": [
+    "Understanding DevOps",
+    "Linux",
+    "Bash Scripting",
+    "Git & GitHub",
+    "AWS",
+    "Ansible",
+    "Terraform",
+    "Terragrunt",
+    "Docker",
+    "Kubernetes",
+    "Helm",
+    "CI/CD & Monitoring"
+  ],
+  "roadmap": [
+    {
+      "stage": "Stage 1 — Foundations",
+      "topics": [
+        {
+          "name": "Linux",
+          "learn": "The operating system everything runs on: files, users, permissions, processes, networking and troubleshooting.",
+          "why": "Every DevOps tool runs on Linux — this is where the journey starts."
+        },
+        {
+          "name": "Bash Scripting",
+          "learn": "Automate repetitive work with Bash: variables, loops, functions and real-world scripts.",
+          "why": "Scripting turns manual Linux work into repeatable automation."
+        },
+        {
+          "name": "Git & GitHub",
+          "learn": "Version control, branches, pull requests and collaboration workflows.",
+          "why": "Everything after this — Ansible, Terraform, Helm, CI/CD — lives in Git."
+        }
+      ]
+    },
+    {
+      "stage": "Stage 2 — Cloud & Automation",
+      "topics": [
+        {
+          "name": "AWS",
+          "learn": "Cloud fundamentals: compute, storage, networking and identity on Amazon Web Services.",
+          "why": "DevOps work lives in the cloud — AWS is where the infrastructure runs."
+        },
+        {
+          "name": "Ansible",
+          "learn": "Configure servers at scale with agentless playbooks and roles.",
+          "why": "After scripting one machine, Ansible manages many machines the same way."
+        }
+      ]
+    },
+    {
+      "stage": "Stage 3 — Infrastructure as Code",
+      "topics": [
+        {
+          "name": "Terraform",
+          "learn": "Provision cloud infrastructure with declarative code, state and modules.",
+          "why": "Infrastructure becomes versioned, reviewable and repeatable."
+        },
+        {
+          "name": "Terragrunt",
+          "learn": "Keep Terraform DRY across environments with Terragrunt wrappers and remote state.",
+          "why": "Scales Terraform cleanly as projects and environments grow."
+        }
+      ]
+    },
+    {
+      "stage": "Stage 4 — Containers & Orchestration",
+      "topics": [
+        {
+          "name": "Docker",
+          "learn": "Build images, run containers and package applications with Dockerfiles.",
+          "why": "Kubernetes orchestrates containers — Docker is how you create them."
+        },
+        {
+          "name": "Kubernetes",
+          "learn": "Run and scale containerised applications: pods, services, deployments and networking.",
+          "why": "Kubernetes is where modern applications are deployed and operated."
+        },
+        {
+          "name": "Helm",
+          "learn": "Package and manage Kubernetes applications with charts and values.",
+          "why": "Helm makes complex Kubernetes deployments repeatable."
+        }
+      ]
+    },
+    {
+      "stage": "Stage 5 — Delivery & Reliability",
+      "topics": [
+        {
+          "name": "CI/CD & Monitoring",
+          "learn": "Automated pipelines, deployments, observability and reliability in production.",
+          "why": "The complete practice — shipping software safely and continuously."
+        }
+      ]
+    }
+  ]
+}

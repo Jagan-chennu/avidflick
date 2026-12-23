@@ -1,0 +1,21 @@
+# PHASE 2 READY — not active until this project is pushed to Jagan-chennu/avidflick.
+name: PR checks
+on: [pull_request]
+permissions: {contents: read}
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: No drafts or future posts in public repo
+        run: python3 check_public_posts.py
+      - name: Content quality checks
+        run: python3 check_content.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Production build (integration check)
+        run: python3 build.py
+      - name: Security / vulnerability scan (placeholder for Phase 2 tooling)
+        run: echo "Add CodeQL / pip-audit / gitleaks here in Phase 2"

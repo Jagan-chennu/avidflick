@@ -1,0 +1,14 @@
+# PHASE 2 READY — creates a date tag after merge to main for rollback tracking.
+name: Tag release
+on:
+  push: {branches: [main]}
+permissions: {contents: write}
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create tag
+        run: |
+          TAG="v$(date +%Y.%m.%d)-${GITHUB_SHA::7}"
+          git tag "$TAG" && git push origin "$TAG"

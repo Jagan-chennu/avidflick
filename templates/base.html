@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/favicon-a.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="AVIDFLICK" href="/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v={{asset_version}}">
+<script>try{var t=localStorage.getItem('avidflick-theme');if(t){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches&&localStorage.getItem('avidflick-theme-set')){document.documentElement.dataset.theme='light';}}catch(e){}</script>
+{{extra_head}}{{analytics}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="announcement" id="announcement"><span>{{announcement}}</span>
+<button type="button" id="announcement-close" aria-label="Dismiss announcement">×</button></div>
+<header class="site-header">
+<div class="container header-row">
+<a class="brand" href="/" aria-label="AVIDFLICK home">
+<img class="logo logo-dark" src="/assets/logo-dark.png" alt="AVIDFLICK">
+<img class="logo logo-light" src="/assets/logo-light.png" alt="" aria-hidden="true"></a>
+<button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+<nav id="main-nav" aria-label="Main">
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/blog/">Blog</a></li>
+<li class="has-dropdown"><button type="button" class="dropdown-btn" aria-expanded="false" aria-haspopup="true">DevOps ▾</button>
+<ul class="dropdown">{{topics_menu}}</ul></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul></nav>
+<div class="header-actions">
+<button type="button" id="search-open" aria-label="Search">⌕</button>
+<button type="button" id="theme-toggle" aria-label="Toggle light/dark theme">◐</button>
+</div></div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+<div class="search-box" role="dialog" aria-label="Search posts">
+<label class="sr-only" for="search-input">Search posts</label>
+<input id="search-input" type="search" placeholder="Search title, topic, tag…" autocomplete="off">
+<button type="button" id="search-close" aria-label="Close search">×</button>
+<ul id="search-results"></ul></div></div>
+<main id="main">{{main}}</main>
+<footer class="site-footer"><div class="container footer-grid">
+<div><img class="logo logo-dark" src="/assets/logo-dark.png" alt="AVIDFLICK">
+<img class="logo logo-light" src="/assets/logo-light.png" alt="" aria-hidden="true">
+<p>Linux, DevOps, and tech—explained simply. Written every weekend by Venkata Jagan Chennu.</p></div>
+<nav aria-label="Footer"><h2>Links</h2><ul>
+<li><a href="/blog/">Blog</a></li><li><a href="/roadmap/">DevOps Roadmap</a></li><li><a href="/categories/">Categories</a></li>
+<li><a href="/tags/">Tags</a></li><li><a href="/about/">About</a></li>
+<li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li>
+<li><a href="/feed.xml">RSS Feed</a></li></ul></nav>
+<div><h2>Connect</h2>{{socials}}</div>
+</div>
+<div class="container copyright">© 2026 AVIDFLICK · Venkata Jagan Chennu · Built with Python &amp; GitHub Pages.</div>
+</footer>
+<button type="button" id="back-to-top" aria-label="Back to top" hidden>↑</button>
+<script src="/assets/app.js?v={{asset_version}}" defer></script>
+</body>
+</html>
