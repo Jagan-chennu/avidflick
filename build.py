@@ -113,7 +113,7 @@ def auto_cover_svg(title, category):
             f'<text y="250" font-family="sans-serif" font-size="52" font-weight="bold" fill="#ffffff">{tspans}</text>'
             f'<text x="60" y="560" font-family="sans-serif" font-size="34" font-weight="bold" '
             f'letter-spacing="3" fill="#ffffff">AVIDFLICK</text>'
-            f'<text x="60" y="600" font-family="sans-serif" font-size="24" fill="#9fb3ba">avidflick.in</text></svg>')
+            f'<text x="60" y="600" font-family="sans-serif" font-size="24" fill="#9fb3ba">avidflick.com</text></svg>')
 
 def search_index(posts):
     return [{"title": p["title"], "excerpt": p.get("excerpt",""),
@@ -378,7 +378,7 @@ def build(include_drafts=False):
         if f.is_file(): shutil.copy(f, PUBLIC/"assets"/f.name)
     shutil.copy(TEMPLATES/"style.css", PUBLIC/"assets"/"style.css")
     shutil.copy(TEMPLATES/"app.js", PUBLIC/"assets"/"app.js")
-    write("/CNAME", "avidflick.in\n")
+    write("/CNAME", "avidflick.com\n")
 
     all_posts = load_posts(include_drafts)
     posts = [p for p in all_posts if is_visible(p, include_drafts)]

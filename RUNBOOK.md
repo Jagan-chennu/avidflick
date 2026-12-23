@@ -6,7 +6,7 @@ is required for the core website.
 
 ## Ownership (keep under your control)
 
-- Domain: `avidflick.in` — registrar account in your name, auto-renew ON,
+- Domain: `avidflick.com` — registrar account in your name, auto-renew ON,
   2FA ON. Record the registrar and renewal date in your password manager.
 - GitHub: `Jagan-chennu/avidflick` (public) — your account, 2FA ON.
 - Email/social: `avidflick@gmail.com`, `@avidflick_tech` accounts.
@@ -35,7 +35,7 @@ is required for the core website.
    draft guardrail, content checks, security scans).
 5. Review the checks, merge to `main`. Deployment to GitHub Pages and
    release tagging happen automatically.
-6. Verify https://avidflick.in and the new post URL.
+6. Verify https://avidflick.com and the new post URL.
 
 ## Local commands cheat sheet
 
@@ -59,7 +59,7 @@ Requirements: Python 3.10+ and Git. Nothing else to install.
 ## If GitHub Pages disappears (hosting exit plan)
 
 1. `python3 build.py` → upload `public/` to any static host.
-2. Point `avidflick.in` DNS at the new host (keep a screenshot/export of
+2. Point `avidflick.com` DNS at the new host (keep a screenshot/export of
    current DNS records in your password manager).
 3. Content, URLs and SEO are unchanged because output is plain files.
 

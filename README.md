@@ -1,4 +1,4 @@
-# AVIDFLICK — avidflick.in
+# AVIDFLICK — avidflick.com
 
 Linux, DevOps, and tech—explained simply. By **Venkata Jagan Chennu**.
 
@@ -93,7 +93,7 @@ Rules automation handles for you:
 - **Phase 1 (this):** complete website code, local automation, tests, zip review.
 - **Phase 2:** create `Jagan-chennu/avidflick`, PR pipeline (build, unit +
   integration tests, security/vulnerability scans), merge → tag + GitHub
-  Pages deploy to avidflick.in, Giscus comments, Cloudflare analytics token.
+  Pages deploy to avidflick.com, Giscus comments, Cloudflare analytics token.
 - **Phase 3:** AWS newsletter (double opt-in, unsubscribe, auto-send on
   publish, idempotent), contact form, social automation.
 - **Phase 4:** freemium/paywall guides, ads decision, mobile posting via
