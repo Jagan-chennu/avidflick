@@ -12,6 +12,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 - This changelog, a PR template with a changelog checklist, and a
   `check_changelog.py` step in PR checks that fails when a PR does
   not update `CHANGELOG.md`.
+- Break/Fix challenge and Quick Quiz practice sections for every
+  post (5 + 5, Markdown syntax, click-to-reveal hint/solution/answer,
+  no frontmatter flags) with `docs/practice-sections.md`.
 
 ## 2026-12-23 — Phase 2: site live at avidflick.com
 

@@ -142,6 +142,58 @@ def highlight(code):
     e = re.sub(KEYWORDS, r'<span class="tok-kw">\1</span>', e)
     return e
 
+def practice_html(q):
+    """Render Break/Fix challenge and Quiz cards from blockquote lines.
+
+    Syntax (see docs/frontmatter-guide.md):
+      > [!CHALLENGE] Title (Easy|Medium|Hard)
+      > Scenario / task lines...
+      > [!HINT] optional hint
+      > [!SOLUTION] solution lines...
+      > [!QUIZ] Question?
+      > - A) option
+      > [!ANSWER] B — explanation
+    Hint/solution/answer render as click-to-reveal <details> (no JS).
+    """
+    segments, cur = [], None
+    for line in q:
+        m = re.match(r"\[!(CHALLENGE|HINT|SOLUTION|QUIZ|ANSWER)\]\s*(.*)", line)
+        if m:
+            cur = {"kind": m.group(1), "title": m.group(2).strip(), "lines": []}
+            segments.append(cur)
+        elif cur is not None:
+            cur["lines"].append(line)
+    def paras(lines):
+        opts = [re.sub(r"^[-*]\s+", "", x) for x in lines if re.match(r"^[-*]\s+", x)]
+        text = [x for x in lines if not re.match(r"^[-*]\s+", x) and x.strip()]
+        html_out = "".join(f"<p>{inline(' '.join([t]))}</p>" for t in text)
+        if opts:
+            html_out += '<ul class="quiz-options">' + "".join(
+                f"<li>{inline(o)}</li>" for o in opts) + "</ul>"
+        return html_out
+    def reveal(label, seg):
+        body = paras(([seg["title"]] if seg["title"] else []) + seg["lines"])
+        return (f'<details class="practice-reveal"><summary>{label}</summary>'
+                f'<div class="practice-reveal-body">{body}</div></details>')
+    out, i = [], 0
+    while i < len(segments):
+        seg = segments[i]
+        if seg["kind"] in ("CHALLENGE", "QUIZ"):
+            label = "Break / Fix Challenge" if seg["kind"] == "CHALLENGE" else "Quiz"
+            parts = [f'<section class="practice practice-{seg["kind"].lower()}">'
+                     f'<p class="practice-label">{label}</p>'
+                     f'<h3 class="practice-title">{inline(seg["title"])}</h3>'
+                     f'{paras(seg["lines"])}']
+            i += 1
+            while i < len(segments) and segments[i]["kind"] in ("HINT", "SOLUTION", "ANSWER"):
+                parts.append(reveal(segments[i]["kind"].title(), segments[i]))
+                i += 1
+            parts.append("</section>")
+            out.append("".join(parts))
+        else:
+            i += 1
+    return "\n".join(out)
+
 def markdown_to_html(body):
     """Returns (html, headings=[(level, id, text)]). Supports headings, paragraphs,
     lists, fenced code (```lang filename), tables, blockquotes, callouts
@@ -180,7 +232,9 @@ def markdown_to_html(body):
             while i < len(lines) and lines[i].startswith(">"):
                 q.append(re.sub(r"^>\s?", "", lines[i])); i += 1
             m = re.match(r"\[!(NOTE|TIP|WARNING)\]\s*(.*)", q[0]) if q else None
-            if m:
+            if q and re.match(r"\[!(CHALLENGE|QUIZ)\]", q[0]):
+                out.append(practice_html(q))
+            elif m:
                 kind = m.group(1).lower()
                 rest = ([m.group(2)] if m.group(2) else []) + q[1:]
                 out.append(f'<aside class="callout callout-{kind}"><p class="callout-title">'

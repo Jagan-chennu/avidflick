@@ -98,5 +98,16 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(cat, "Linux")
         self.assertEqual([q["slug"] for q in ordered], ["a", "b"])
 
+    def test_practice_sections(self):
+        md = ("> [!CHALLENGE] Fix it (Easy)\n> Scenario.\n"
+              "> [!HINT] A hint.\n> [!SOLUTION] The fix.\n\n"
+              "> [!QUIZ] Pick one?\n> - A) One\n> - B) Two\n"
+              "> [!ANSWER] B — because.\n")
+        html, _ = b.markdown_to_html(md)
+        self.assertIn("practice-challenge", html)
+        self.assertIn("practice-quiz", html)
+        self.assertEqual(html.count("<details"), 3)
+        self.assertIn("quiz-options", html)
+
 if __name__ == "__main__":
     unittest.main()
