@@ -135,3 +135,5 @@ in PR checks) fails if a draft or future-dated post is found in `posts/`.
 
 See [RUNBOOK.md](RUNBOOK.md) — publish, deploy, roll back and move hosting
 without any AI tool. Core site needs only Git + Python 3 (stdlib).
+See [docs/frontmatter-guide.md](docs/frontmatter-guide.md) — what
+frontmatter is and what every post flag does.

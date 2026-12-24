@@ -196,3 +196,13 @@ body{font-size:1rem}h1{font-size:2rem}.hero{grid-template-columns:1fr}.hero h1{f
 .roadmap-topic h3{margin-top:0;display:flex;align-items:center}
 .roadmap-why{color:var(--muted)}
 .roadmap-meta{color:var(--muted)}
+.practice{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.2rem;margin:1.2rem 0}
+.practice-quiz{border-left-color:#f59e0b}
+.practice-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.practice-quiz .practice-label{color:#f59e0b}
+.practice-title{margin:.3rem 0 .6rem}
+.quiz-options{list-style:none;padding-left:.2rem}
+.quiz-options li{margin:.35rem 0}
+.practice-reveal{margin-top:.7rem;border-top:1px solid var(--border);padding-top:.6rem}
+.practice-reveal summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.practice-reveal-body{margin-top:.5rem}
