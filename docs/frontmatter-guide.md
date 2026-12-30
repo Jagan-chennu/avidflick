@@ -46,6 +46,7 @@ subtitle: The problem DevOps solves, what it really is, and how teams practise i
 date: 2026-12-27
 updated:
 categories: [Understanding DevOps]
+type: tutorial
 tags: [devops, beginners, culture, automation]
 excerpt: DevOps explained simply: why it exists, what it is and is not, and how teams deliver software faster and safer together.
 cover:
@@ -67,12 +68,34 @@ order: 1
   Google.
 - `subtitle:` — one supporting line under the title. Optional;
   blank = nothing shown.
-- `excerpt:` — the 1–2 sentence summary on cards and in Google/social
-  previews. The content check requires 30–220 characters.
-- `categories: [Understanding DevOps]` — the single topic this post
-  belongs to. Must match a topic name exactly, or the content check
-  fails the PR. It also decides the category roadmap rail and the
-  Previous/Next neighbours.
+- `excerpt:` — the 1–2 sentence summary on cards and, by default, in
+  Google/social previews. The content check requires 30–220 characters.
+- `seo_title:` — optional search-result title when the visible title is
+  written mainly for humans and needs clearer search terms. Keep it
+  natural and 75 characters or fewer. Blank = visible title plus
+  “· AVIDFLICK”.
+- `seo_description:` — optional Google/social description when it should
+  differ from the card excerpt. Keep it 30–180 characters. Blank =
+  `excerpt:` is used.
+- `categories: [Understanding DevOps]` — the single primary topic this
+  post belongs to. It answers “What is this about?” Use one category
+  only. Learning topics must match a topic name in `site.json` exactly.
+  `Tech News` is the one special category, used for general AI/tech
+  stories and weekly roundups. For tutorials, the category also decides
+  the roadmap rail and Previous/Next neighbours.
+- `type: tutorial` — the kind of post. It answers “What kind of post is
+  this?” Allowed values are `tutorial`, `news` and `roundup`.
+  - `tutorial`: evergreen learning post. It belongs in a topic roadmap,
+    can be featured, and ends with the practice sections.
+  - `news`: one timely story. Its category can be a tool topic such as
+    `AWS` or `Linux`, or `Tech News` for a general story. It appears on
+    `/tech-news/`, gets a NEWS badge, and stays out of roadmap order.
+  - `roundup`: the weekly multi-item post. It must use
+    `categories: [Tech News]`, appears on `/tech-news/`, and gets a
+    ROUNDUP badge.
+  - News and roundup posts do not use `youtube_url:` or `featured: true`;
+    social reuse is carousel slides only. The content check enforces
+    these rules.
 - `tags: [devops, beginners, culture, automation]` — smaller labels
   for discovery; each tag gets its own listing page. 2–5 is a good
   range.

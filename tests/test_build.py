@@ -98,6 +98,44 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(cat, "Linux")
         self.assertEqual([q["slug"] for q in ordered], ["a", "b"])
 
+    def test_tech_news_taxonomy(self):
+        base = {"slug": "news-one", "title": "News", "url": "/blog/news-one/",
+                "excerpt": "x" * 40, "filename": "news.md", "tags": [],
+                "date_obj": date(2026, 12, 30), "body": "Clean body.",
+                "youtube_url": "", "featured": False}
+        general = {**base, "categories": ["Tech News"], "type": "news"}
+        tool = {**base, "slug": "aws-news", "filename": "aws.md",
+                "categories": ["AWS"], "type": "news"}
+        roundup = {**base, "slug": "roundup", "filename": "roundup.md",
+                   "categories": ["Tech News"], "type": "roundup"}
+        self.assertEqual(b.content_problems([general, tool, roundup]), [])
+        bad = {**base, "categories": ["AWS"], "type": "roundup",
+               "youtube_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+               "featured": True}
+        problems = b.content_problems([bad])
+        self.assertTrue(any("roundup posts must use" in x for x in problems))
+        self.assertTrue(any("carousel only" in x for x in problems))
+        self.assertTrue(any("cannot be featured" in x for x in problems))
+        self.assertEqual(b.category_url("Tech News"), "/tech-news/")
+        self.assertIn("badge-news", b.card({**general, "author": "Jagan",
+                                           "date": "2026-12-30", "minutes": 3}))
+
+    def test_category_index_excludes_news(self):
+        posts = [
+            {"slug": "learn", "title": "Learn", "categories": ["AWS"],
+             "type": "tutorial", "order": "1", "date_obj": date(2026, 12, 20)},
+            {"slug": "update", "title": "Update", "categories": ["AWS"],
+             "type": "news", "date_obj": date(2026, 12, 30)}]
+        cat, ordered = b.category_index(posts[0], posts)
+        self.assertEqual(cat, "AWS")
+        self.assertEqual([q["slug"] for q in ordered], ["learn"])
+
+    def test_article_open_graph(self):
+        html = b.render("Title", "Description", "/blog/example/", "<p>Body</p>",
+                        og_type="article", og_image="/assets/covers/example.svg")
+        self.assertIn('<meta property="og:type" content="article">', html)
+        self.assertIn('content="https://avidflick.com/assets/covers/example.svg"', html)
+
     def test_practice_sections(self):
         md = ("> [!CHALLENGE] Fix it (Easy)\n> Scenario.\n"
               "> [!HINT] A hint.\n> [!SOLUTION] The fix.\n\n"

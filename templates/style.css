@@ -51,6 +51,7 @@ html[data-theme="light"] .logo-dark{display:none!important}
 .excerpt{color:var(--muted);margin:.3rem 0 .7rem;font-size:.95rem;line-height:1.5}
 .badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
 .badge-draft{border-color:#f59e0b;color:#f59e0b;margin-left:.4rem}
+.badge-news{border-color:#f59e0b;color:#f59e0b;margin-left:.4rem;letter-spacing:.04em}
 .byline{display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.92rem;flex-wrap:wrap}
 .avatar{width:30px;height:30px;border-radius:50%;object-fit:cover}.avatar-lg{width:64px;height:64px}
 .topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}

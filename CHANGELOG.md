@@ -8,6 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 ## Unreleased
 
 ### Added
+- Tech News section: `type: news|roundup` frontmatter, `/tech-news/`
+  page and menu item, NEWS/ROUNDUP badges, topic Latest updates, and
+  the first Tech News post on Anthropic's hidden Claude device check.
+- Article SEO metadata: optional `seo_title`/`seo_description`,
+  Open Graph `article` type and per-post social cover image.
+- `docs/tech-news-sources.md` with tiered sources, selection rules and
+  the weekly human-edited workflow.
 - `docs/frontmatter-guide.md` reference and README link (PR #3).
 - This changelog, a PR template with a changelog checklist, and a
   `check_changelog.py` step in PR checks that fails when a PR does
