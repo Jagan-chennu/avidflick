@@ -127,6 +127,7 @@ You can follow future stories like this in [AVIDFLICK Tech News](/tech-news/), w
 
 ## Sources
 
+- Addy Osmani, [apology on X](https://x.com/addyosmani/status/2137782466043654191) — quoted above, 29 Dec 2026.
 - Anthropic, [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) — official dates, scope, collected-data categories, deletion and update versions.
 - Engadget, [Anthropic removes device fingerprinting code from Claude apps following public backlash](https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/) — independent findings and Anthropic's response.
 - USA TODAY, [Anthropic collected Claude user data. Should you worry?](https://www.usatoday.com/story/tech/2026/12/29/anthropic-claude-data-collection-privacy-concerns/93408491007/) — collected-data list, no user check for inclusion, and privacy-setting steps.

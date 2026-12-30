@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 
 ## Unreleased
 
+### Fixed
+- Added missing Addy Osmani X apology source link to the Anthropic Tech News post.
+
 ### Added
 - Original cover illustration and Addy Osmani X apology quote card for the Anthropic Tech News post; reusable `[!XPOST]` quote-card syntax and cover alt/caption support.
 - Tech News section: `type: news|roundup` frontmatter, `/tech-news/`
