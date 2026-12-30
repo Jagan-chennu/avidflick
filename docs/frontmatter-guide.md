@@ -50,6 +50,8 @@ type: tutorial
 tags: [devops, beginners, culture, automation]
 excerpt: DevOps explained simply: why it exists, what it is and is not, and how teams deliver software faster and safer together.
 cover:
+cover_alt:
+cover_caption:
 youtube_url:
 draft: false
 toc: auto
@@ -112,6 +114,9 @@ order: 1
 - `cover:` — custom cover image path, e.g.
   `cover: /assets/devops-diagram.png` (image file placed in `assets/`).
   It is never `true`/`false` — either blank or a path.
+  - `cover_alt:` is required when `cover:` is set; describe the image
+    for screen readers and search. `cover_caption:` is optional and is
+    shown under the article cover.
   - Blank: the build auto-generates a branded AVIDFLICK cover (black
     background, teal accent, category, title, avidflick.com, 1200×630)
     used on cards. No image block appears on the article page.
@@ -147,3 +152,20 @@ order: 1
 
 If a flag is blank or `false`, that feature simply does not appear.
 Nothing half-ready ever shows to visitors.
+
+
+## Quoting an X post
+
+Use a blockquote callout so the quote renders as a card without loading
+X scripts or copying a screenshot:
+
+```markdown
+> [!XPOST] Name (@handle) · 29 Dec 2026
+> “Short quoted excerpt.”
+>
+> “Second quoted excerpt if needed.”
+```
+
+Quote only the part needed, attribute it, and link the original post or a
+reliable report of it in Sources. Do not reuse publisher photos or
+screenshots unless their licence allows it.

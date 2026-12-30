@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 ## Unreleased
 
 ### Added
+- Original cover illustration and Addy Osmani X apology quote card for the Anthropic Tech News post; reusable `[!XPOST]` quote-card syntax and cover alt/caption support.
 - Tech News section: `type: news|roundup` frontmatter, `/tech-news/`
   page and menu item, NEWS/ROUNDUP badges, topic Latest updates, and
   the first Tech News post on Anthropic's hidden Claude device check.

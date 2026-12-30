@@ -9,7 +9,9 @@ tags: [anthropic, claude, privacy, open-source, ai]
 excerpt: Anthropic quietly tested a device check inside Claude, then removed it after people found it. Here is what was collected, what users should do, and why I am worried.
 seo_title: Anthropic's Hidden Claude Desktop Device Check (Umber Finch) Explained
 seo_description: Anthropic hid the Umber Finch device check in Claude Desktop. What data was collected, what the code could access, what users should do now, and why it matters.
-cover:
+cover: /assets/anthropic-hidden-claude-device-check.svg
+cover_alt: Illustration of a laptop with a fingerprint scan and warning symbol, representing a hidden device check
+cover_caption: Original AVIDFLICK illustration — not a publisher photo.
 youtube_url:
 draft: false
 toc: auto
@@ -35,6 +37,17 @@ The test reached fewer than 10% of Free, Pro, Max and Ultra personal accounts. A
 That is Anthropic's explanation, from its own [support notice](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude).
 
 I understand the fraud problem. Fake accounts and resale are real headaches for any popular service. But understanding the reason is not the same as accepting the method.
+
+## Anthropic engineer says sorry
+
+After the backlash, Anthropic engineer **Addy Osmani** posted an apology on X on 29 December 2026. This is the part I wish had come before users had to find the code themselves.
+
+> [!XPOST] Addy Osmani (@addyosmani) · 29 Dec 2026
+> “I want to say that we're sorry. This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were.”
+>
+> “People have every right to be upset based on the code they found, and the lack of communication from us.”
+
+That apology matters because it says the quiet part clearly: the problem was not only the code. It was also the lack of communication.
 
 ## What data did Claude Desktop collect?
 

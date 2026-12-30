@@ -136,6 +136,14 @@ class TestHelpers(unittest.TestCase):
         self.assertIn('<meta property="og:type" content="article">', html)
         self.assertIn('content="https://avidflick.com/assets/covers/example.svg"', html)
 
+    def test_x_post_card(self):
+        html, _ = b.markdown_to_html(
+            "> [!XPOST] Addy Osmani (@addyosmani) · 29 Dec 2026\n"
+            "> “I want to say that we're sorry.”\n>\n> “People have every right to be upset.”")
+        self.assertIn('class="x-post-card"', html)
+        self.assertIn("Addy Osmani", html)
+        self.assertEqual(html.count("<blockquote>"), 2)
+
     def test_practice_sections(self):
         md = ("> [!CHALLENGE] Fix it (Easy)\n> Scenario.\n"
               "> [!HINT] A hint.\n> [!SOLUTION] The fix.\n\n"

@@ -79,7 +79,7 @@ select{font:inherit;padding:.35rem;border-radius:var(--radius);background:var(--
 .more-like span{display:block;color:var(--muted);font-size:.85rem}
 .toc-mobile{display:none;border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0;background:var(--surface)}
 .post h1{margin:.6rem 0}.subtitle{color:var(--muted);font-size:1.25rem}
-.post-cover{width:100%;border-radius:var(--radius);border:1px solid var(--border)}
+.post-cover-wrap{margin:1.4rem 0 1.8rem}.post-cover{display:block;width:100%;border-radius:var(--radius);border:1px solid var(--border)}.post-cover-wrap figcaption{color:var(--muted);font-size:.9rem;margin-top:.55rem;text-align:center}.x-post-card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1.1rem 1.2rem;margin:1.2rem 0;box-shadow:0 12px 35px rgba(0,0,0,.18)}.x-post-head{display:flex;align-items:center;gap:.7rem;font-weight:800;margin:.1rem 0 1rem}.x-post-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--text);color:var(--bg);font-weight:900}.x-post-card blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding-left:1rem;color:var(--text);font-size:1.05rem;line-height:1.65}
 .draft-banner{border:1px solid #f59e0b;color:#f59e0b;border-radius:var(--radius);padding:.6rem 1rem;font-weight:700}
 .post-body code{font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;font-size:.9em;background:var(--surface2);padding:.1rem .35rem;border-radius:5px}
 .code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);margin:1.2rem 0;overflow:hidden}

@@ -249,7 +249,18 @@ def markdown_to_html(body):
             while i < len(lines) and lines[i].startswith(">"):
                 q.append(re.sub(r"^>\s?", "", lines[i])); i += 1
             m = re.match(r"\[!(NOTE|TIP|WARNING)\]\s*(.*)", q[0]) if q else None
-            if q and re.match(r"\[!(CHALLENGE|QUIZ)\]", q[0]):
+            xpost = re.match(r"\[!XPOST\]\s*(.*)", q[0]) if q else None
+            if xpost:
+                paras, cur = [], []
+                for line in q[1:]:
+                    if line.strip(): cur.append(line.strip())
+                    elif cur: paras.append(" ".join(cur)); cur = []
+                if cur: paras.append(" ".join(cur))
+                body = "".join(f"<blockquote>{inline(x)}</blockquote>" for x in paras)
+                out.append(f'<article class="x-post-card"><p class="x-post-head">'
+                           f'<span class="x-post-logo" aria-hidden="true">X</span>'
+                           f'<span>{inline(xpost.group(1))}</span></p>{body}</article>')
+            elif q and re.match(r"\[!(CHALLENGE|QUIZ)\]", q[0]):
                 out.append(practice_html(q))
             elif m:
                 kind = m.group(1).lower()
@@ -331,6 +342,13 @@ def content_problems(posts, known_categories=None):
             problems.append(f"{f}: Tech News category posts must use type news or roundup")
         if ptype == "roundup" and TECH_NEWS_CATEGORY not in p.get("categories", []):
             problems.append(f"{f}: roundup posts must use the Tech News category")
+        if p.get("cover"):
+            if not str(p["cover"]).startswith("/assets/"):
+                problems.append(f"{f}: cover must be a local /assets/ path")
+            elif not (ROOT / str(p["cover"]).lstrip("/")).exists():
+                problems.append(f"{f}: cover file not found: {p['cover']}")
+            if not p.get("cover_alt"):
+                problems.append(f"{f}: cover_alt is required when cover is set")
         if ptype in NEWS_TYPES and p.get("youtube_url"):
             problems.append(f"{f}: Tech News posts do not use youtube_url (carousel only)")
         if ptype in NEWS_TYPES and p.get("featured"):
@@ -764,8 +782,12 @@ search icon in the header.</p></div>'''))
                         f'crossorigin="anonymous" async></script></section>')
         else:
             comments = ""  # Giscus not configured yet: show nothing rather than a not-ready note
-        cover_img = (f'<img class="post-cover" src="{html.escape(p["cover"])}" alt="" '
-                     f'loading="lazy" decoding="async">') if p.get("cover") else ""
+        cover_img = (f'<figure class="post-cover-wrap"><img class="post-cover" '
+                     f'src="{html.escape(p["cover"])}" alt="{html.escape(p.get("cover_alt") or "")}" '
+                     f'loading="eager" decoding="async">'
+                     + (f'<figcaption>{html.escape(p["cover_caption"])}</figcaption>'
+                        if p.get("cover_caption") else "")
+                     + '</figure>') if p.get("cover") else ""
         subtitle = f'<p class="subtitle">{html.escape(p["subtitle"])}</p>' if p.get("subtitle") else ""
         updated = (f' · Updated {html.escape(str(p["updated"]))}') if p.get("updated") else ""
         draft_banner = ('<p class="draft-banner">SAMPLE DRAFT — local preview only, not published.</p>'
